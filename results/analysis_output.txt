@@ -1,0 +1,259 @@
+Best model: XGBoost on conditions+wildlife+species, threshold from validation = 0.232
+
+Permutation importance (drop in test PR-AUC when the column is shuffled)
+        feature  pr_auc_drop_mean  pr_auc_drop_std
+           SIZE            0.2591           0.0035
+        SPECIES            0.0725           0.0028
+         HEIGHT            0.0387           0.0017
+  OPERATOR_TYPE            0.0348           0.0022
+        AC_MASS            0.0347           0.0022
+PHASE_OF_FLIGHT            0.0226           0.0016
+     NUM_STRUCK            0.0107           0.0023
+       TYPE_ENG            0.0090           0.0007
+          MONTH            0.0065           0.0008
+          SPEED            0.0060           0.0020
+    TIME_OF_DAY            0.0060           0.0006
+       DISTANCE            0.0056           0.0003
+           HOUR            0.0034           0.0017
+            SKY            0.0022           0.0012
+       NUM_SEEN            0.0015           0.0009
+         WARNED            0.0012           0.0012
+      ENG_1_POS            0.0011           0.0005
+       AC_CLASS            0.0005           0.0001
+         PRECIP            0.0004           0.0002
+      FAAREGION            0.0004           0.0010
+  AIRPORT_KNOWN            0.0002           0.0006
+       NUM_ENGS           -0.0006           0.0003
+
+Mean |SHAP| per raw feature (log-odds units)
+                 mean_abs_shap
+SIZE                    0.8892
+SPECIES                 0.3058
+PHASE_OF_FLIGHT         0.2125
+OPERATOR_TYPE           0.2030
+AC_MASS                 0.1939
+HOUR                    0.1630
+NUM_STRUCK              0.1397
+MONTH                   0.1338
+HEIGHT                  0.1029
+DISTANCE                0.0907
+SPEED                   0.0735
+NUM_SEEN                0.0576
+FAAREGION               0.0485
+WARNED                  0.0483
+TYPE_ENG                0.0426
+ENG_1_POS               0.0401
+AIRPORT_KNOWN           0.0367
+SKY                     0.0361
+TIME_OF_DAY             0.0312
+NUM_ENGS                0.0097
+PRECIP                  0.0090
+AC_CLASS                0.0037
+
+Category values that push most toward DAMAGE (mean SHAP when present, >=30 test rows)
+                              encoded    feature  mean_shap_when_present  n_test_rows
+          cat__SPECIES_American robin    SPECIES                   0.643          555
+           cat__SPECIES_American coot    SPECIES                   0.728           61
+               cat__NUM_STRUCK_11-100 NUM_STRUCK                   0.748          171
+         cat__SPECIES_Short-eared owl    SPECIES                   0.752           64
+cat__SPECIES_Yellow-bellied sapsucker    SPECIES                   0.778           75
+             cat__SPECIES_Rock pigeon    SPECIES                   0.815          323
+    cat__SPECIES_Black-bellied plover    SPECIES                   0.919           30
+           cat__SPECIES_Varied thrush    SPECIES                   0.971           56
+    cat__SPECIES_Yellow-billed cuckoo    SPECIES                   1.064           64
+    cat__SPECIES_Western cattle egret    SPECIES                   1.124          179
+                    cat__SPECIES_Sora    SPECIES                   1.316           57
+       cat__SPECIES_White-tailed deer    SPECIES                   1.356          119
+                      cat__SIZE_Large       SIZE                   1.402         1933
+        cat__SPECIES_Northern flicker    SPECIES                   1.473           34
+       cat__SPECIES_Green-winged teal    SPECIES                   1.526           41
+
+Category values that push most toward NO damage
+                               encoded    feature  mean_shap_when_present  n_test_rows
+             cat__SPECIES_Tree swallow    SPECIES                  -1.800          162
+            cat__SPECIES_Cliff swallow    SPECIES                  -1.433          697
+    cat__SPECIES_Yellow-rumped warbler    SPECIES                  -1.320          366
+             cat__SPECIES_Bank swallow    SPECIES                  -1.114          187
+          cat__SPECIES_Dark-eyed junco    SPECIES                  -1.113          202
+             cat__SPECIES_Barn swallow    SPECIES                  -0.986         1568
+     cat__SPECIES_Ruby-crowned kinglet    SPECIES                  -0.976          209
+                 cat__SPECIES_Swallows    SPECIES                  -0.916           89
+               cat__NUM_STRUCK_missing NUM_STRUCK                  -0.857           37
+cat__SPECIES_Brazilian free-tailed bat    SPECIES                  -0.856          678
+
+Logistic regression: most positive coefficients
+                                encoded  coef  odds_ratio
+             cat__SPECIES_Varied thrush 1.497       4.467
+                cat__SPECIES_Canvasback 1.504       4.502
+        cat__SPECIES_Wilson's phalarope 1.538       4.656
+                      cat__SPECIES_Sora 1.708       5.519
+      cat__SPECIES_Yellow-billed cuckoo 1.765       5.843
+                  cat__SPECIES_Grackles 1.957       7.081
+         cat__SPECIES_Green-winged teal 1.961       7.108
+          cat__NUM_STRUCK_More than 100 2.085       8.044
+               cat__SPECIES_Common loon 2.091       8.094
+          cat__SPECIES_Northern flicker 2.098       8.153
+cat__SPECIES_Unknown terrestrial mammal 2.121       8.340
+        cat__SPECIES_Band-tailed pigeon 2.127       8.391
+          cat__SPECIES_Blue-winged teal 2.718      15.153
+         cat__SPECIES_White-tailed deer 2.729      15.322
+                 cat__SPECIES_Mule deer 2.904      18.255
+Most negative coefficients
+                           encoded   coef  odds_ratio
+         cat__SPECIES_Tree swallow -2.634       0.072
+cat__SPECIES_Yellow-rumped warbler -2.191       0.112
+        cat__SPECIES_Striped skunk -2.114       0.121
+        cat__SPECIES_Cliff swallow -2.045       0.129
+           cat__NUM_STRUCK_missing -2.032       0.131
+            cat__SPECIES_Woodchuck -1.913       0.148
+              cat__SPECIES_Red fox -1.894       0.150
+     cat__SPECIES_Virginia opossum -1.861       0.156
+ cat__SPECIES_Ruby-crowned kinglet -1.776       0.169
+         cat__SPECIES_Bank swallow -1.771       0.170
+
+Bias (average log-odds) = -2.103
+
+WORST FALSE NEGATIVES (damaged, but lowest predicted probability)
+        YEAR                    SPECIES   SIZE NUM_STRUCK AC_MASS TYPE_ENG OPERATOR_TYPE PHASE_OF_FLIGHT  HEIGHT  SPEED DAMAGE_LEVEL   prob  y                                             pushed_toward_damage                                          pushed_toward_no_damage
+328741  2025              Cliff swallow  Small       2-10       4        D       airline    Landing Roll     0.0    NaN            M  0.003  1       NUM_STRUCK +0.35, SKY +0.06, ENG_1_POS +0.05, WARNED +0.02  SPECIES -1.51, SIZE -1.11, PHASE_OF_FLIGHT -0.57, AC_MASS -0.14
+328708  2025                   Swallows  Small       2-10       4        D       airline    Landing Roll     0.0    NaN           M?  0.004  1                 NUM_STRUCK +0.35, NUM_SEEN +0.12, AC_CLASS +0.00    SIZE -1.11, SPECIES -0.94, PHASE_OF_FLIGHT -0.59, MONTH -0.22
+335406  2025               Barn swallow  Small       2-10       4        D       airline    Landing Roll     0.0   91.0            M  0.004  1  NUM_STRUCK +0.39, FAAREGION +0.13, ENG_1_POS +0.06, SPEED +0.06     SIZE -1.20, SPECIES -0.94, PHASE_OF_FLIGHT -0.62, HOUR -0.31
+356406  2026               Barn swallow  Small          1       4        D       airline    Landing Roll     0.0  144.0            M  0.005  1        FAAREGION +0.09, WARNED +0.09, ENG_1_POS +0.03, SKY +0.02    SIZE -1.06, SPECIES -0.87, PHASE_OF_FLIGHT -0.48, MONTH -0.21
+306395  2024               Barn swallow  Small          1       4        D       airline           Climb     NaN    NaN           M?  0.006  1           PHASE_OF_FLIGHT +0.35, ENG_1_POS +0.04, AC_CLASS +0.00           SIZE -1.20, SPECIES -1.08, DISTANCE -0.18, MONTH -0.15
+327061  2025       Unknown bird - small  Small          1       4        D       airline        Approach   400.0  155.0           M?  0.006  1            WARNED +0.06, SPEED +0.03, ENG_1_POS +0.02, SKY +0.01            SIZE -1.13, AC_MASS -0.32, SPECIES -0.30, MONTH -0.28
+254098  2023              Cliff swallow  Small       2-10       3        D       airline        Approach    50.0    NaN           M?  0.006  1        NUM_STRUCK +0.33, MONTH +0.18, HOUR +0.10, NUM_SEEN +0.10   SPECIES -1.51, SIZE -1.09, PHASE_OF_FLIGHT -0.25, HEIGHT -0.20
+357111  2026  Brazilian free-tailed bat  Small          1       4        D       airline        Approach   600.0  135.0           M?  0.006  1     NUM_SEEN +0.06, DISTANCE +0.04, WARNED +0.02, NUM_ENGS +0.01  SIZE -1.10, SPECIES -0.80, AC_MASS -0.21, PHASE_OF_FLIGHT -0.20
+328741    15:50 DAY. FOUND KSBA. MOR SKW3781 LANDED RWY25, EXITED THE RUNWAY AND TAXIE...
+328708    Left wing leading slat MOR: JIA5433 WAS AT THE GATE DOING AN INSPECTION OF T...
+335406    Pilot reported a bird strike on landing, and later confirmed at the gate. Ai...
+356406    At 1515, ATC relayed a report from a Southwest airlines pilot of a possible ...
+306395    ATCT reported to Operations and mentioned that the aircraft struck the bird ...
+327061    737-800, Engine Manufacturer CFM INTL Classification Standard Engine Model C...
+254098    ATCT relayed the report of a possible bird strike from TIV710 while on short...
+357111    Ops 3 responded to RWY 18R in reference to a bird strike. Upon inspection of...
+
+WORST FALSE POSITIVES (not damaged, but highest predicted probability)
+        YEAR                      SPECIES   SIZE NUM_STRUCK AC_MASS TYPE_ENG OPERATOR_TYPE PHASE_OF_FLIGHT  HEIGHT  SPEED DAMAGE_LEVEL   prob  y                                              pushed_toward_damage                                                pushed_toward_no_damage
+272640  2024            White-tailed deer  Large          1       1        A      business    Take-off Run     0.0   65.0            N  0.948  0     SIZE +2.28, SPECIES +1.50, OPERATOR_TYPE +0.55, AC_MASS +0.37        HEIGHT -0.17, DISTANCE -0.07, FAAREGION -0.06, NUM_STRUCK -0.05
+332310  2025                   Bald eagle  Large          1       2        A      business        En Route  4000.0  193.0            N  0.946  0      SIZE +1.75, OPERATOR_TYPE +0.53, HEIGHT +0.44, SPECIES +0.42                  NUM_STRUCK -0.08, SKY -0.02, HOUR -0.01, PRECIP -0.00
+344051  2026                   Snow goose  Large       2-10       1        A      business        Approach   750.0  120.0            N  0.935  0  SIZE +1.76, SPECIES +0.59, NUM_STRUCK +0.51, OPERATOR_TYPE +0.43            WARNED -0.27, PHASE_OF_FLIGHT -0.11, SPEED -0.03, SKY -0.02
+315000  2025            White-tailed deer  Large          1       2        C      business    Landing Roll     0.0   60.0            N  0.935  0     SIZE +2.42, SPECIES +1.61, OPERATOR_TYPE +0.42, AC_MASS +0.39       HEIGHT -0.20, PHASE_OF_FLIGHT -0.17, SPEED -0.11, DISTANCE -0.07
+266609  2023            White-tailed deer  Large          1       1        A      business           Climb    15.0   60.0            N  0.934  0     SIZE +2.25, SPECIES +1.28, OPERATOR_TYPE +0.49, AC_MASS +0.36            HEIGHT -0.19, DISTANCE -0.06, SPEED -0.06, NUM_STRUCK -0.05
+338984  2025  Greater white-fronted goose  Large          1       1        A       private        En Route  1500.0  100.0            N  0.934  0      SIZE +1.91, OPERATOR_TYPE +0.65, SPECIES +0.61, HEIGHT +0.45      TIME_OF_DAY -0.11, NUM_STRUCK -0.10, NUM_SEEN -0.01, PRECIP -0.00
+252118  2023            White-tailed deer  Large          1       2        D      business    Landing Roll     0.0   80.0            N  0.932  0     SIZE +2.40, SPECIES +1.72, OPERATOR_TYPE +0.53, AC_MASS +0.42  PHASE_OF_FLIGHT -0.18, HEIGHT -0.13, DISTANCE -0.06, NUM_STRUCK -0.06
+313924  2025            White-tailed deer  Large          1       1        A    government    Landing Roll     0.0   50.0            N  0.931  0          SIZE +2.43, SPECIES +1.71, AC_MASS +0.53, TYPE_ENG +0.29     SPEED -0.22, PHASE_OF_FLIGHT -0.18, HEIGHT -0.18, NUM_STRUCK -0.07
+272640    No obvious damage or signs of impact on the plane. Possibly just grazed the ...
+332310    Left side blood splats starting on the left side prop, extending to the left...
+344051    none. leading edge of pilot side wing was struck, no damage, blood and feath...
+315000    Data Source ACCIDENT AND INCIDENT DB Report Number 20250311001249I AIRCRAFT ...
+266609    Deer ran onto runway from right to left and made contact with the plane duri...
+338984    During a night flight from Marysville Airport (KMYV) to Lincoln Harder Field...
+252118                                      NOTE: OWNER/ OPERATOR  STARFLITE AVIATION LLC
+313924    Tower was closed, after hours night time. Deer was struck on landing ground ...
+
+Among all false negatives, distribution of wildlife SIZE:
+SIZE
+Small      0.444
+missing    0.365
+Medium     0.156
+Large      0.035
+Name: proportion, dtype: float64
+Among all true positives, distribution of wildlife SIZE:
+SIZE
+Large      0.521
+Medium     0.353
+missing    0.073
+Small      0.053
+Name: proportion, dtype: float64
+Damage level of false negatives vs true positives:
+col_0             0      1
+DAMAGE_LEVEL              
+D             0.001  0.003
+M             0.139  0.073
+M?            0.839  0.817
+S             0.021  0.107
+
+Recall by damage level (test)
+damage_level  test_rows  recall  mean_predicted_prob
+          M?       2499   0.482                0.303
+           M        322   0.335                0.225
+           S        190   0.826                0.575
+           D          5   0.800                0.784
+
+PERFORMANCE BY GROUP (XGBoost all features; threshold from validation)
+                       group  rows  damaged  base_rate  pr_auc   lift  roc_auc  recall  precision  pr_auc_no_species  pr_auc_conditions_only  mean_pred
+                   AC_MASS=1  3199      626      0.196   0.628  3.207    0.841   0.744      0.475              0.601                   0.440      0.224
+                   AC_MASS=2  2409      360      0.149   0.559  3.741    0.837   0.644      0.464              0.535                   0.377      0.166
+                   AC_MASS=3  3235      305      0.094   0.516  5.469    0.870   0.607      0.459              0.476                   0.350      0.105
+                   AC_MASS=4 43518     1652      0.038   0.274  7.231    0.804   0.334      0.362              0.237                   0.116      0.051
+                   AC_MASS=5   615       37      0.060   0.280  4.652    0.812   0.486      0.231              0.220                   0.075      0.106
+       OPERATOR_TYPE=airline 46600     1859      0.040   0.290  7.270    0.810   0.354      0.368              0.254                   0.125      0.053
+      OPERATOR_TYPE=business  5469      954      0.174   0.591  3.388    0.842   0.700      0.470              0.562                   0.413      0.195
+    OPERATOR_TYPE=government   598       67      0.112   0.464  4.145    0.808   0.657      0.376              0.405                   0.226      0.151
+       OPERATOR_TYPE=private   362      104      0.287   0.792  2.757    0.888   0.837      0.584              0.771                   0.622      0.300
+       OPERATOR_TYPE=unknown   312       32      0.103   0.448  4.366    0.767   0.469      0.319              0.278                   0.224      0.134
+                  SIZE=Small 30642      763      0.025   0.122  4.903    0.755   0.102      0.265              0.086                   0.063      0.034
+                 SIZE=Medium  4103      761      0.185   0.471  2.541    0.776   0.683      0.374              0.418                   0.401      0.213
+                  SIZE=Large  1933      822      0.425   0.727  1.710    0.797   0.934      0.534              0.688                   0.671      0.452
+                SIZE=missing 16663      670      0.040   0.142  3.538    0.719   0.160      0.267              0.150                   0.154      0.059
+    SPECIES_KNOWN=identified 26836     1860      0.069   0.510  7.365    0.883   0.602      0.448              0.469                   0.326      0.082
+       SPECIES_KNOWN=unknown 26505     1156      0.044   0.260  5.966    0.781   0.305      0.345              0.259                   0.186      0.060
+    PHASE_OF_FLIGHT=Approach 18170     1108      0.061   0.423  6.941    0.861   0.508      0.424              0.403                   0.283      0.067
+       PHASE_OF_FLIGHT=Climb  4672      523      0.112   0.553  4.941    0.869   0.677      0.486              0.520                   0.356      0.130
+PHASE_OF_FLIGHT=Take-off Run  4967      308      0.062   0.351  5.659    0.816   0.393      0.336              0.305                   0.177      0.074
+PHASE_OF_FLIGHT=Landing Roll  8043      280      0.035   0.418 12.008    0.829   0.357      0.541              0.371                   0.210      0.037
+    PHASE_OF_FLIGHT=En Route  1298      235      0.181   0.648  3.578    0.866   0.817      0.434              0.601                   0.429      0.246
+     PHASE_OF_FLIGHT=Descent   771       53      0.069   0.363  5.287    0.818   0.491      0.377              0.355                   0.170      0.098
+     PHASE_OF_FLIGHT=missing 13362      419      0.031   0.141  4.500    0.756   0.212      0.259              0.112                   0.052      0.059
+            TIME_OF_DAY=Dawn  1055       68      0.064   0.400  6.206    0.875   0.559      0.507              0.400                   0.291      0.074
+             TIME_OF_DAY=Day 22268     1463      0.066   0.476  7.249    0.870   0.556      0.444              0.450                   0.301      0.075
+            TIME_OF_DAY=Dusk  1501      129      0.086   0.505  5.873    0.841   0.550      0.449              0.469                   0.301      0.096
+           TIME_OF_DAY=Night 13522      837      0.062   0.428  6.913    0.849   0.493      0.409              0.367                   0.250      0.073
+         TIME_OF_DAY=missing 14995      519      0.035   0.225  6.510    0.775   0.266      0.305              0.193                   0.105      0.061
+                   YEAR=2023 11796      721      0.061   0.435  7.109    0.851   0.512      0.424              0.404                   0.271      0.072
+                   YEAR=2024 13599      822      0.060   0.432  7.144    0.858   0.501      0.416              0.401                   0.266      0.074
+                   YEAR=2025 16156      905      0.056   0.421  7.518    0.843   0.484      0.426              0.379                   0.253      0.071
+                   YEAR=2026 11790      568      0.048   0.391  8.114    0.829   0.447      0.400              0.355                   0.222      0.067
+
+Calibration: mean predicted prob train=0.1110 (real 0.1110), test=0.0710 (real 0.0565)
+
+WHERE SPECIES HELPS (test PR-AUC, XGBoost)
+                   group  rows  damaged  base_rate  pr_auc_conditions_only  pr_auc_no_species  pr_auc  gain_from_species
+               AC_MASS=1  3199      626      0.196                   0.440              0.601   0.628              0.027
+               AC_MASS=2  2409      360      0.149                   0.377              0.535   0.559              0.024
+               AC_MASS=3  3235      305      0.094                   0.350              0.476   0.516              0.040
+               AC_MASS=4 43518     1652      0.038                   0.116              0.237   0.274              0.038
+               AC_MASS=5   615       37      0.060                   0.075              0.220   0.280              0.060
+   OPERATOR_TYPE=airline 46600     1859      0.040                   0.125              0.254   0.290              0.036
+  OPERATOR_TYPE=business  5469      954      0.174                   0.413              0.562   0.591              0.029
+OPERATOR_TYPE=government   598       67      0.112                   0.226              0.405   0.464              0.060
+   OPERATOR_TYPE=private   362      104      0.287                   0.622              0.771   0.792              0.021
+   OPERATOR_TYPE=unknown   312       32      0.103                   0.224              0.278   0.448              0.170
+              SIZE=Small 30642      763      0.025                   0.063              0.086   0.122              0.036
+             SIZE=Medium  4103      761      0.185                   0.401              0.418   0.471              0.053
+              SIZE=Large  1933      822      0.425                   0.671              0.688   0.727              0.039
+            SIZE=missing 16663      670      0.040                   0.154              0.150   0.142             -0.008
+SPECIES_KNOWN=identified 26836     1860      0.069                   0.326              0.469   0.510              0.041
+   SPECIES_KNOWN=unknown 26505     1156      0.044                   0.186              0.259   0.260              0.001
+
+Species whose predicted risk changes the most when species is added (>=100 test rows)
+                           rows  damage_rate  p_without_species  p_with_species  mean_change
+SPECIES                                                                                     
+Unknown bird - large        411        0.353              0.452           0.398       -0.054
+Unknown bird - medium      1560        0.117              0.185           0.146       -0.039
+Dark-eyed junco             202        0.015              0.043           0.013       -0.029
+Yellow-rumped warbler       366        0.003              0.037           0.010       -0.027
+Ruby-crowned kinglet        209        0.005              0.038           0.014       -0.024
+Tree swallow                162        0.000              0.029           0.005       -0.024
+Bald eagle                  109        0.505              0.379           0.426        0.047
+American robin              555        0.086              0.043           0.093        0.051
+White-headed gull complex   159        0.226              0.185           0.242        0.057
+Rock pigeon                 323        0.105              0.045           0.123        0.078
+Western cattle egret        179        0.078              0.030           0.110        0.079
+Mallard                     146        0.329              0.226           0.309        0.084
+Red-tailed hawk             357        0.263              0.168           0.297        0.129
+White-tailed deer           119        0.824              0.643           0.868        0.225
+
+Depth-3 tree test PR-AUC = 0.2756
+
+All analysis tables saved in results/tables and figures in results/figures

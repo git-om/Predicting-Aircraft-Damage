@@ -1,0 +1,6 @@
+OPERATOR_TYPE,damage_rate,rows
+airline,0.069,196454
+business,0.2349,27157
+government,0.1295,5174
+private,0.392,3816
+unknown,0.1776,1616

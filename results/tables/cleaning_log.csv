@@ -1,0 +1,12 @@
+step,rows_affected,reason
+raw data,362278,all records in the FAA export (1990-2026)
+drop: damage level missing,128061,"label unknown (99,939 of these are carcass-found reports)"
+target created,22388,"DAMAGED=1 if DAMAGE_LEVEL is M, M?, S or D (these are the positives)"
+TIME -> HOUR,73907,rows with blank/invalid time set to missing
+AIRPORT_ID -> AIRPORT_KNOWN,46419,"airport code ZZZZ means unknown/en-route; 2,800 airport codes too many to one-hot"
+OPID -> OPERATOR_TYPE,234217,600+ operator codes grouped into airline/business/private/government/unknown
+PRECIPITATION -> PRECIP,11408,"10 combinations (e.g. 'Fog, Rain') grouped into rain/snow/fog/none/not reported"
+SPEED > 500 knots set to missing,2,"physically unrealistic, likely typos"
+PHASE_OF_FLIGHT 'Unknown' -> missing,7,same meaning as blank
+leaky columns not used,0,"34 columns (costs, 14 damage-per-part flags, effect, remarks, report source etc.) reveal the outcome, so they are never given to a model"
+final clean data,234217,damage rate 0.0956

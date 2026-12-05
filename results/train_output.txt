@@ -1,0 +1,105 @@
+train=162,173 val=18,703 test=53,341
+baselines done
+
+=== feature set: conditions  (96 encoded columns)
+  logistic_regression  {'C': 0.01}                                               train PR-AUC=0.3147 val PR-AUC=0.2338 (1s)
+  logistic_regression  {'C': 0.1}                                                train PR-AUC=0.3164 val PR-AUC=0.2376 (1s)
+  logistic_regression  {'C': 1.0}                                                train PR-AUC=0.3164 val PR-AUC=0.2375 (1s)
+  logistic_regression  {'C': 10.0}                                               train PR-AUC=0.3164 val PR-AUC=0.2374 (1s)
+  -> best logistic_regression {'C': 0.1}: val PR-AUC=0.2376 test PR-AUC=0.1771 [0.1658,0.1909] seed std=0.0000 F1=0.262
+  decision_tree        {'max_depth': 4, 'min_samples_leaf': 20}      leaves=16   train PR-AUC=0.2545 val PR-AUC=0.1875 (0s)
+  decision_tree        {'max_depth': 4, 'min_samples_leaf': 100}     leaves=16   train PR-AUC=0.2545 val PR-AUC=0.1875 (0s)
+  decision_tree        {'max_depth': 8, 'min_samples_leaf': 20}      leaves=196  train PR-AUC=0.3367 val PR-AUC=0.2319 (1s)
+  decision_tree        {'max_depth': 8, 'min_samples_leaf': 100}     leaves=135  train PR-AUC=0.3248 val PR-AUC=0.2378 (2s)
+  decision_tree        {'max_depth': 12, 'min_samples_leaf': 20}     leaves=797  train PR-AUC=0.3949 val PR-AUC=0.2388 (4s)
+  decision_tree        {'max_depth': 12, 'min_samples_leaf': 100}    leaves=374  train PR-AUC=0.3536 val PR-AUC=0.2427 (3s)
+  decision_tree        {'max_depth': None, 'min_samples_leaf': 20}   leaves=4416 train PR-AUC=0.4678 val PR-AUC=0.2260 (13s)
+  decision_tree        {'max_depth': None, 'min_samples_leaf': 100}  leaves=1089 train PR-AUC=0.3692 val PR-AUC=0.2481 (7s)
+  -> best decision_tree {'max_depth': None, 'min_samples_leaf': 100}: val PR-AUC=0.2481 test PR-AUC=0.2091 [0.1964,0.2241] seed std=0.0000 F1=0.286
+  random_forest        {'min_samples_leaf': 3, 'max_features': 'sqrt'}             train PR-AUC=0.6909 val PR-AUC=0.2954 (64s)
+  random_forest        {'min_samples_leaf': 3, 'max_features': 0.2}              train PR-AUC=0.7919 val PR-AUC=0.2912 (130s)
+  random_forest        {'min_samples_leaf': 10, 'max_features': 'sqrt'}             train PR-AUC=0.4838 val PR-AUC=0.2917 (47s)
+  random_forest        {'min_samples_leaf': 10, 'max_features': 0.2}             train PR-AUC=0.5396 val PR-AUC=0.2932 (131s)
+  -> best random_forest {'min_samples_leaf': 3, 'max_features': 'sqrt'}: val PR-AUC=0.2954 test PR-AUC=0.2348 [0.2198,0.2504] seed std=0.0009 F1=0.303
+  xgboost              {'max_depth': 4, 'min_child_weight': 1}       trees=868   train PR-AUC=0.4430 val PR-AUC=0.3092 (20s)
+  xgboost              {'max_depth': 4, 'min_child_weight': 10}      trees=881   train PR-AUC=0.4355 val PR-AUC=0.3085 (17s)
+  xgboost              {'max_depth': 6, 'min_child_weight': 1}       trees=332   train PR-AUC=0.4684 val PR-AUC=0.3090 (11s)
+  xgboost              {'max_depth': 6, 'min_child_weight': 10}      trees=439   train PR-AUC=0.4606 val PR-AUC=0.3112 (13s)
+  xgboost              {'max_depth': 8, 'min_child_weight': 1}       trees=235   train PR-AUC=0.5254 val PR-AUC=0.3049 (7s)
+  xgboost              {'max_depth': 8, 'min_child_weight': 10}      trees=276   train PR-AUC=0.4817 val PR-AUC=0.3110 (8s)
+  -> best xgboost {'max_depth': 6, 'min_child_weight': 10}: val PR-AUC=0.3112 test PR-AUC=0.2529 [0.2379,0.2691] seed std=0.0018 F1=0.315
+
+=== feature set: conditions+wildlife  (110 encoded columns)
+  logistic_regression  {'C': 0.01}                                               train PR-AUC=0.4701 val PR-AUC=0.4058 (1s)
+  logistic_regression  {'C': 0.1}                                                train PR-AUC=0.4714 val PR-AUC=0.4072 (2s)
+  logistic_regression  {'C': 1.0}                                                train PR-AUC=0.4715 val PR-AUC=0.4076 (1s)
+  logistic_regression  {'C': 10.0}                                               train PR-AUC=0.4714 val PR-AUC=0.4073 (2s)
+  -> best logistic_regression {'C': 1.0}: val PR-AUC=0.4076 test PR-AUC=0.3478 [0.3279,0.3671] seed std=0.0000 F1=0.399
+  decision_tree        {'max_depth': 4, 'min_samples_leaf': 20}      leaves=16   train PR-AUC=0.4004 val PR-AUC=0.3526 (1s)
+  decision_tree        {'max_depth': 4, 'min_samples_leaf': 100}     leaves=16   train PR-AUC=0.4004 val PR-AUC=0.3526 (1s)
+  decision_tree        {'max_depth': 8, 'min_samples_leaf': 20}      leaves=202  train PR-AUC=0.4841 val PR-AUC=0.3981 (3s)
+  decision_tree        {'max_depth': 8, 'min_samples_leaf': 100}     leaves=150  train PR-AUC=0.4747 val PR-AUC=0.4041 (3s)
+  decision_tree        {'max_depth': 12, 'min_samples_leaf': 20}     leaves=926  train PR-AUC=0.5372 val PR-AUC=0.3902 (10s)
+  decision_tree        {'max_depth': 12, 'min_samples_leaf': 100}    leaves=453  train PR-AUC=0.4963 val PR-AUC=0.4148 (8s)
+  decision_tree        {'max_depth': None, 'min_samples_leaf': 20}   leaves=3859 train PR-AUC=0.5862 val PR-AUC=0.3684 (28s)
+  decision_tree        {'max_depth': None, 'min_samples_leaf': 100}  leaves=1048 train PR-AUC=0.5038 val PR-AUC=0.4149 (14s)
+  -> best decision_tree {'max_depth': None, 'min_samples_leaf': 100}: val PR-AUC=0.4149 test PR-AUC=0.3498 [0.3304,0.3698] seed std=0.0000 F1=0.396
+  random_forest        {'min_samples_leaf': 3, 'max_features': 'sqrt'}             train PR-AUC=0.7707 val PR-AUC=0.4418 (195s)
+  random_forest        {'min_samples_leaf': 3, 'max_features': 0.2}              train PR-AUC=0.8405 val PR-AUC=0.4363 (196s)
+  random_forest        {'min_samples_leaf': 10, 'max_features': 'sqrt'}             train PR-AUC=0.5995 val PR-AUC=0.4424 (81s)
+  random_forest        {'min_samples_leaf': 10, 'max_features': 0.2}             train PR-AUC=0.6386 val PR-AUC=0.4429 (113s)
+  -> best random_forest {'min_samples_leaf': 10, 'max_features': 0.2}: val PR-AUC=0.4429 test PR-AUC=0.3788 [0.3593,0.3987] seed std=0.0005 F1=0.424
+  xgboost              {'max_depth': 4, 'min_child_weight': 1}       trees=263   train PR-AUC=0.5232 val PR-AUC=0.4399 (6s)
+  xgboost              {'max_depth': 4, 'min_child_weight': 10}      trees=544   train PR-AUC=0.5404 val PR-AUC=0.4474 (12s)
+  xgboost              {'max_depth': 6, 'min_child_weight': 1}       trees=304   train PR-AUC=0.5796 val PR-AUC=0.4474 (8s)
+  xgboost              {'max_depth': 6, 'min_child_weight': 10}      trees=297   train PR-AUC=0.5610 val PR-AUC=0.4489 (8s)
+  xgboost              {'max_depth': 8, 'min_child_weight': 1}       trees=172   train PR-AUC=0.6146 val PR-AUC=0.4450 (6s)
+  xgboost              {'max_depth': 8, 'min_child_weight': 10}      trees=320   train PR-AUC=0.6068 val PR-AUC=0.4500 (9s)
+  -> best xgboost {'max_depth': 8, 'min_child_weight': 10}: val PR-AUC=0.4500 test PR-AUC=0.3856 [0.3651,0.4054] seed std=0.0009 F1=0.428
+
+=== feature set: conditions+wildlife+species  (380 encoded columns)
+  logistic_regression  {'C': 0.01}                                               train PR-AUC=0.5052 val PR-AUC=0.4416 (1s)
+  logistic_regression  {'C': 0.1}                                                train PR-AUC=0.5170 val PR-AUC=0.4563 (3s)
+  logistic_regression  {'C': 1.0}                                                train PR-AUC=0.5205 val PR-AUC=0.4608 (4s)
+  logistic_regression  {'C': 10.0}                                               train PR-AUC=0.5209 val PR-AUC=0.4627 (5s)
+  -> best logistic_regression {'C': 10.0}: val PR-AUC=0.4627 test PR-AUC=0.3926 [0.3736,0.4121] seed std=0.0000 F1=0.430
+  decision_tree        {'max_depth': 4, 'min_samples_leaf': 20}      leaves=16   train PR-AUC=0.4154 val PR-AUC=0.3649 (1s)
+  decision_tree        {'max_depth': 4, 'min_samples_leaf': 100}     leaves=16   train PR-AUC=0.4159 val PR-AUC=0.3658 (1s)
+  decision_tree        {'max_depth': 8, 'min_samples_leaf': 20}      leaves=192  train PR-AUC=0.5073 val PR-AUC=0.4214 (4s)
+  decision_tree        {'max_depth': 8, 'min_samples_leaf': 100}     leaves=149  train PR-AUC=0.4998 val PR-AUC=0.4247 (4s)
+  decision_tree        {'max_depth': 12, 'min_samples_leaf': 20}     leaves=869  train PR-AUC=0.5613 val PR-AUC=0.4173 (9s)
+  decision_tree        {'max_depth': 12, 'min_samples_leaf': 100}    leaves=395  train PR-AUC=0.5222 val PR-AUC=0.4435 (7s)
+  decision_tree        {'max_depth': None, 'min_samples_leaf': 20}   leaves=3796 train PR-AUC=0.6133 val PR-AUC=0.3995 (30s)
+  decision_tree        {'max_depth': None, 'min_samples_leaf': 100}  leaves=1035 train PR-AUC=0.5315 val PR-AUC=0.4432 (13s)
+  -> best decision_tree {'max_depth': 12, 'min_samples_leaf': 100}: val PR-AUC=0.4435 test PR-AUC=0.3774 [0.3588,0.3966] seed std=0.0000 F1=0.415
+  random_forest        {'min_samples_leaf': 3, 'max_features': 'sqrt'}             train PR-AUC=0.7123 val PR-AUC=0.4752 (99s)
+  random_forest        {'min_samples_leaf': 3, 'max_features': 0.2}              train PR-AUC=0.8604 val PR-AUC=0.4741 (246s)
+  random_forest        {'min_samples_leaf': 10, 'max_features': 'sqrt'}             train PR-AUC=0.5814 val PR-AUC=0.4664 (48s)
+  random_forest        {'min_samples_leaf': 10, 'max_features': 0.2}             train PR-AUC=0.6620 val PR-AUC=0.4760 (169s)
+  -> best random_forest {'min_samples_leaf': 10, 'max_features': 0.2}: val PR-AUC=0.4760 test PR-AUC=0.4111 [0.3922,0.4303] seed std=0.0005 F1=0.430
+  xgboost              {'max_depth': 4, 'min_child_weight': 1}       trees=754   train PR-AUC=0.5750 val PR-AUC=0.4843 (39s)
+  xgboost              {'max_depth': 4, 'min_child_weight': 10}      trees=1089  train PR-AUC=0.5814 val PR-AUC=0.4829 (62s)
+  xgboost              {'max_depth': 6, 'min_child_weight': 1}       trees=692   train PR-AUC=0.6197 val PR-AUC=0.4897 (40s)
+  xgboost              {'max_depth': 6, 'min_child_weight': 10}      trees=466   train PR-AUC=0.5887 val PR-AUC=0.4827 (28s)
+  xgboost              {'max_depth': 8, 'min_child_weight': 1}       trees=385   train PR-AUC=0.6462 val PR-AUC=0.4885 (17s)
+  xgboost              {'max_depth': 8, 'min_child_weight': 10}      trees=412   train PR-AUC=0.6216 val PR-AUC=0.4843 (26s)
+  -> best xgboost {'max_depth': 6, 'min_child_weight': 1}: val PR-AUC=0.4897 test PR-AUC=0.4204 [0.4015,0.4399] seed std=0.0007 F1=0.450
+
+MAIN RESULTS (test set 2023-2026)
+                feature_set                model  val_pr_auc  pr_auc  pr_auc_ci_low  pr_auc_ci_high  pr_auc_seed_std  roc_auc     f1  precision  recall  balanced_acc
+                       none    majority_baseline      0.0732  0.0565            NaN             NaN              NaN   0.5000 0.0000     0.0000  0.0000        0.5000
+                  size only size_lookup_baseline      0.2541  0.2184         0.2059          0.2317              NaN   0.7502 0.3498     0.2623  0.5249        0.7182
+                 conditions  logistic_regression      0.2376  0.1771         0.1658          0.1909           0.0000   0.7223 0.2620     0.2105  0.3468        0.6344
+                 conditions        decision_tree      0.2481  0.2091         0.1964          0.2241           0.0000   0.7264 0.2856     0.2303  0.3760        0.6503
+                 conditions        random_forest      0.2954  0.2348         0.2198          0.2504           0.0009   0.7493 0.3029     0.2755  0.3362        0.6416
+                 conditions              xgboost      0.3112  0.2529         0.2379          0.2691           0.0018   0.7567 0.3147     0.3025  0.3279        0.6413
+        conditions+wildlife  logistic_regression      0.4076  0.3478         0.3279          0.3671           0.0000   0.8109 0.3987     0.4056  0.3919        0.6787
+        conditions+wildlife        decision_tree      0.4149  0.3498         0.3304          0.3698           0.0000   0.7992 0.3961     0.3648  0.4334        0.6941
+        conditions+wildlife        random_forest      0.4429  0.3788         0.3593          0.3987           0.0005   0.8150 0.4236     0.4002  0.4499        0.7048
+        conditions+wildlife              xgboost      0.4500  0.3856         0.3651          0.4054           0.0009   0.8219 0.4279     0.4076  0.4503        0.7055
+conditions+wildlife+species  logistic_regression      0.4627  0.3926         0.3736          0.4121           0.0000   0.8381 0.4302     0.4112  0.4509        0.7061
+conditions+wildlife+species        decision_tree      0.4435  0.3774         0.3588          0.3966           0.0000   0.8097 0.4153     0.3816  0.4556        0.7057
+conditions+wildlife+species        random_forest      0.4760  0.4111         0.3922          0.4303           0.0005   0.8356 0.4304     0.3743  0.5063        0.7278
+conditions+wildlife+species              xgboost      0.4897  0.4204         0.4015          0.4399           0.0007   0.8460 0.4505     0.4180  0.4884        0.7238
+
+Total time: 68.6 min

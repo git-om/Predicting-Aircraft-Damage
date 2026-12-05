@@ -1,0 +1,158 @@
+[clean] raw data: 362,278 rows. all records in the FAA export (1990-2026)
+[clean] drop: damage level missing: 128,061 rows. label unknown (99,939 of these are carcass-found reports)
+[clean] target created: 22,388 rows. DAMAGED=1 if DAMAGE_LEVEL is M, M?, S or D (these are the positives)
+[clean] TIME -> HOUR: 73,907 rows. rows with blank/invalid time set to missing
+[clean] AIRPORT_ID -> AIRPORT_KNOWN: 46,419 rows. airport code ZZZZ means unknown/en-route; 2,800 airport codes too many to one-hot
+[clean] OPID -> OPERATOR_TYPE: 234,217 rows. 600+ operator codes grouped into airline/business/private/government/unknown
+[clean] PRECIPITATION -> PRECIP: 11,408 rows. 10 combinations (e.g. 'Fog, Rain') grouped into rain/snow/fog/none/not reported
+[clean] SPEED > 500 knots set to missing: 2 rows. physically unrealistic, likely typos
+[clean] PHASE_OF_FLIGHT 'Unknown' -> missing: 7 rows. same meaning as blank
+[clean] leaky columns not used: 0 rows. 34 columns (costs, 14 damage-per-part flags, effect, remarks, report source etc.) reveal the outcome, so they are never given to a model
+[clean] final clean data: 234,217 rows. damage rate 0.0956
+
+Split summary
+     split     years   rows  damaged  not_damaged  damage_rate
+     train 1990-2020 162173    18003       144170       0.1110
+validation 2021-2022  18703     1369        17334       0.0732
+      test 2023-2026  53341     3016        50325       0.0565
+       all 1990-2026 234217    22388       211829       0.0956
+
+Damage level distribution (DAMAGED=1 is everything except None)
+                      count  percent
+DAMAGE_LEVEL                        
+None                 211829    90.44
+Extent undetermined    9044     3.86
+Minor                  8811     3.76
+Substantial            4438     1.89
+Destroyed                95     0.04
+
+Missing values
+        feature  pct_missing  damage_rate_if_missing  damage_rate_if_present
+       NUM_SEEN         54.4                  0.0822                  0.1115
+        SPECIES         54.1                  0.0740                  0.1211
+          SPEED         54.0                  0.0785                  0.1156
+       DISTANCE         48.1                  0.1045                  0.0873
+            SKY         34.8                  0.0838                  0.1019
+           HOUR         31.6                  0.1159                  0.0862
+         HEIGHT         31.0                  0.0762                  0.1043
+    TIME_OF_DAY         22.7                  0.0786                  0.1006
+      FAAREGION         19.9                  0.0991                  0.0947
+PHASE_OF_FLIGHT         17.4                  0.0662                  0.1018
+           SIZE         14.7                  0.0528                  0.1029
+       TYPE_ENG          0.7                  0.1953                  0.0948
+       NUM_ENGS          0.7                  0.2010                  0.0948
+      ENG_1_POS          0.7                  0.1978                  0.0948
+        AC_MASS          0.6                  0.1360                  0.0953
+       AC_CLASS          0.6                  0.2045                  0.0949
+     NUM_STRUCK          0.2                  0.3052                  0.0952
+          MONTH          0.0                     NaN                  0.0956
+  OPERATOR_TYPE          0.0                     NaN                  0.0956
+  AIRPORT_KNOWN          0.0                     NaN                  0.0956
+         WARNED          0.0                     NaN                  0.0956
+         PRECIP          0.0                     NaN                  0.0956
+
+Damage rate by SIZE
+         damage_rate    rows
+SIZE                        
+Small         0.0339  129227
+Medium        0.1659   56262
+Large         0.4766   14393
+missing       0.0528   34335
+
+Damage rate by AC_MASS
+         damage_rate    rows
+AC_MASS                     
+1             0.2903   14170
+2             0.2220   14281
+3             0.1113   33381
+4             0.0640  168474
+5             0.1658    2485
+missing       0.1360    1426
+
+Damage rate by PHASE
+                 damage_rate   rows
+PHASE_OF_FLIGHT                    
+Approach              0.0891  86652
+Arrival               0.0541    980
+Climb                 0.1594  28400
+Departure             0.0496   2681
+Descent               0.1436   3016
+En Route              0.3009   6292
+Landing Roll          0.0604  35759
+Local                 0.0988   1002
+Parked                0.0354    113
+Take-off Run          0.0942  27905
+Taxi                  0.0563    728
+missing               0.0662  40689
+
+Damage rate by OPERATOR_TYPE
+               damage_rate    rows
+OPERATOR_TYPE                     
+airline             0.0690  196454
+business            0.2349   27157
+government          0.1295    5174
+private             0.3920    3816
+unknown             0.1776    1616
+
+Damage rate by NUM_STRUCK
+               damage_rate    rows
+NUM_STRUCK                        
+1                   0.0871  205409
+2-10                0.1487   26929
+11-100              0.2379    1400
+More than 100       0.3774      53
+missing             0.3052     426
+
+Damage rate by TYPE_ENG
+          damage_rate    rows
+TYPE_ENG                     
+A              0.2862   15660
+B              0.2599     404
+C              0.1604   14438
+D              0.0723  196906
+E              0.6000       5
+F              0.1797    5070
+Y              0.0000       3
+missing        0.1953    1731
+
+Number of distinct species: 860
+Species with >= 20 rows: 331
+Most damaging species (>= 100 strikes):
+                             damage_rate  rows
+SPECIES                                       
+White-tailed deer                  0.864  1336
+Snow goose                         0.770   178
+Black vulture                      0.701   411
+Greater white-fronted goose        0.630   108
+New World vultures                 0.619   409
+Turkey vulture                     0.568  1140
+Geese                              0.560   470
+Canada goose                       0.550  1944
+Ducks, geese, swans                0.503   149
+Sandhill crane                     0.503   163
+Double-crested cormorant           0.500   166
+Bald eagle                         0.497   439
+Gadwall                            0.467   120
+Northern pintail                   0.464   304
+American wigeon                    0.461   115
+
+Damage level (% of reports) by year, last 15 years
+DAMAGE_LEVEL     M    M?     S     D
+YEAR                                
+2012          5.15  1.30  2.53  0.07
+2013          4.44  1.46  2.77  0.07
+2014          3.26  1.53  2.00  0.01
+2015          3.19  2.24  1.60  0.01
+2016          2.14  4.17  0.90  0.04
+2017          1.60  6.19  0.57  0.04
+2018          1.26  5.91  0.55  0.02
+2019          0.56  6.62  0.54  0.03
+2020          1.02  6.66  0.66  0.03
+2021          1.08  6.22  0.37  0.02
+2022          1.02  5.53  0.43  0.02
+2023          0.63  4.94  0.53  0.01
+2024          0.70  5.02  0.31  0.01
+2025          0.65  4.68  0.27  0.00
+2026          0.41  4.05  0.35  0.02
+
+Saved tables to results/tables and figures to results/figures

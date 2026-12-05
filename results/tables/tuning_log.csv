@@ -1,0 +1,67 @@
+feature_set,model,params,train_pr_auc,val_pr_auc,seconds
+conditions,logistic_regression,{'C': 0.01},0.31470470760780295,0.2338287252692371,0.5208699703216553
+conditions,logistic_regression,{'C': 0.1},0.31642196743322804,0.2376401380828868,0.6163027286529541
+conditions,logistic_regression,{'C': 1.0},0.31641180197426344,0.23753102084662125,0.6640481948852539
+conditions,logistic_regression,{'C': 10.0},0.31642959459597697,0.2374211353679505,0.6896836757659912
+conditions,decision_tree,"{'max_depth': 4, 'min_samples_leaf': 20} leaves=16",0.2545251740527455,0.18752735777146182,0.347609281539917
+conditions,decision_tree,"{'max_depth': 4, 'min_samples_leaf': 100} leaves=16",0.2545251740527455,0.18752735777146182,0.34255266189575195
+conditions,decision_tree,"{'max_depth': 8, 'min_samples_leaf': 20} leaves=196",0.3366521667197569,0.23193488578804594,1.3891677856445312
+conditions,decision_tree,"{'max_depth': 8, 'min_samples_leaf': 100} leaves=135",0.32477087571265384,0.23782967891925955,1.8099026679992676
+conditions,decision_tree,"{'max_depth': 12, 'min_samples_leaf': 20} leaves=797",0.39487354967153376,0.2388135823324547,4.168298244476318
+conditions,decision_tree,"{'max_depth': 12, 'min_samples_leaf': 100} leaves=374",0.3536171374111605,0.2427407354617887,3.325883626937866
+conditions,decision_tree,"{'max_depth': None, 'min_samples_leaf': 20} leaves=4416",0.46781472996561857,0.2260432546357366,13.398291826248169
+conditions,decision_tree,"{'max_depth': None, 'min_samples_leaf': 100} leaves=1089",0.3692424018123304,0.24811572702143175,7.397935152053833
+conditions,random_forest,"{'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.6909457253957699,0.2953979893762606,64.44843912124634
+conditions,random_forest,"{'min_samples_leaf': 3, 'max_features': 0.2}",0.7919061027086537,0.29121778153812466,130.0584168434143
+conditions,random_forest,"{'min_samples_leaf': 10, 'max_features': 'sqrt'}",0.48383120752590764,0.29166646894181986,46.84513258934021
+conditions,random_forest,"{'min_samples_leaf': 10, 'max_features': 0.2}",0.5396010727689041,0.2932184206025848,130.5909242630005
+conditions,xgboost,"{'max_depth': 4, 'min_child_weight': 1} trees=868",0.4430106116267322,0.30922485216174694,19.701278924942017
+conditions,xgboost,"{'max_depth': 4, 'min_child_weight': 10} trees=881",0.4354949840833325,0.3084658613145561,17.423603057861328
+conditions,xgboost,"{'max_depth': 6, 'min_child_weight': 1} trees=332",0.4683870102671888,0.3089517507100463,10.924638509750366
+conditions,xgboost,"{'max_depth': 6, 'min_child_weight': 10} trees=439",0.46063326057111675,0.31116438489818876,13.458711385726929
+conditions,xgboost,"{'max_depth': 8, 'min_child_weight': 1} trees=235",0.5253565853128945,0.3049073986316853,7.012455463409424
+conditions,xgboost,"{'max_depth': 8, 'min_child_weight': 10} trees=276",0.48172546289388474,0.3109929965468825,8.018158674240112
+conditions+wildlife,logistic_regression,{'C': 0.01},0.4700995729494128,0.40581609133852625,1.0745337009429932
+conditions+wildlife,logistic_regression,{'C': 0.1},0.4713834095782147,0.4071664767507992,1.5335235595703125
+conditions+wildlife,logistic_regression,{'C': 1.0},0.47152191709957925,0.4076161357922079,1.384411334991455
+conditions+wildlife,logistic_regression,{'C': 10.0},0.4714342570511838,0.40732311343247407,1.874784231185913
+conditions+wildlife,decision_tree,"{'max_depth': 4, 'min_samples_leaf': 20} leaves=16",0.4004251647412884,0.3525691938838676,0.547842264175415
+conditions+wildlife,decision_tree,"{'max_depth': 4, 'min_samples_leaf': 100} leaves=16",0.4004251647412884,0.3525691938838676,0.6202006340026855
+conditions+wildlife,decision_tree,"{'max_depth': 8, 'min_samples_leaf': 20} leaves=202",0.4841356169992232,0.39813753578861333,3.4302988052368164
+conditions+wildlife,decision_tree,"{'max_depth': 8, 'min_samples_leaf': 100} leaves=150",0.4746754806593386,0.40406003432627824,3.001783847808838
+conditions+wildlife,decision_tree,"{'max_depth': 12, 'min_samples_leaf': 20} leaves=926",0.5372448176687316,0.39024118484670767,9.802119016647339
+conditions+wildlife,decision_tree,"{'max_depth': 12, 'min_samples_leaf': 100} leaves=453",0.496262352111408,0.4147976263326737,7.889061212539673
+conditions+wildlife,decision_tree,"{'max_depth': None, 'min_samples_leaf': 20} leaves=3859",0.5861739130137711,0.36835907950994323,27.850826025009155
+conditions+wildlife,decision_tree,"{'max_depth': None, 'min_samples_leaf': 100} leaves=1048",0.5038370341657883,0.4148990661370945,14.034988164901733
+conditions+wildlife,random_forest,"{'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.7707325570785264,0.4418319233090486,195.49911880493164
+conditions+wildlife,random_forest,"{'min_samples_leaf': 3, 'max_features': 0.2}",0.8405429930000413,0.436325238268907,195.61401391029358
+conditions+wildlife,random_forest,"{'min_samples_leaf': 10, 'max_features': 'sqrt'}",0.5995490225403763,0.44242806690833525,81.30485081672668
+conditions+wildlife,random_forest,"{'min_samples_leaf': 10, 'max_features': 0.2}",0.6385894988408144,0.44286230657338777,113.46118783950806
+conditions+wildlife,xgboost,"{'max_depth': 4, 'min_child_weight': 1} trees=263",0.5231706056712504,0.43990499277922207,6.391539812088013
+conditions+wildlife,xgboost,"{'max_depth': 4, 'min_child_weight': 10} trees=544",0.540419461337997,0.44739279807515425,11.982364892959595
+conditions+wildlife,xgboost,"{'max_depth': 6, 'min_child_weight': 1} trees=304",0.579588031135602,0.4474287059523087,8.044511079788208
+conditions+wildlife,xgboost,"{'max_depth': 6, 'min_child_weight': 10} trees=297",0.5610072522174742,0.4488595893646724,7.81079626083374
+conditions+wildlife,xgboost,"{'max_depth': 8, 'min_child_weight': 1} trees=172",0.6146200253684815,0.44504792561094797,5.852527856826782
+conditions+wildlife,xgboost,"{'max_depth': 8, 'min_child_weight': 10} trees=320",0.6068376254929269,0.4499527081211492,9.156583070755005
+conditions+wildlife+species,logistic_regression,{'C': 0.01},0.5052379341016743,0.44164201191373287,1.3685283660888672
+conditions+wildlife+species,logistic_regression,{'C': 0.1},0.5169984356260744,0.4562742772919995,2.524852752685547
+conditions+wildlife+species,logistic_regression,{'C': 1.0},0.5204545841241546,0.46084523940322625,3.869507074356079
+conditions+wildlife+species,logistic_regression,{'C': 10.0},0.5209342853002731,0.4626610226744974,5.050279378890991
+conditions+wildlife+species,decision_tree,"{'max_depth': 4, 'min_samples_leaf': 20} leaves=16",0.4154409780665385,0.36488303013916057,0.9880027770996094
+conditions+wildlife+species,decision_tree,"{'max_depth': 4, 'min_samples_leaf': 100} leaves=16",0.41592704667289065,0.3657965744650412,1.0464141368865967
+conditions+wildlife+species,decision_tree,"{'max_depth': 8, 'min_samples_leaf': 20} leaves=192",0.5073111174807912,0.4213661356429037,3.723599433898926
+conditions+wildlife+species,decision_tree,"{'max_depth': 8, 'min_samples_leaf': 100} leaves=149",0.49983860804885816,0.4247151835992196,3.6302998065948486
+conditions+wildlife+species,decision_tree,"{'max_depth': 12, 'min_samples_leaf': 20} leaves=869",0.5612801669991929,0.4173149532842085,9.215457916259766
+conditions+wildlife+species,decision_tree,"{'max_depth': 12, 'min_samples_leaf': 100} leaves=395",0.5222357949754545,0.4434832115951057,7.31768012046814
+conditions+wildlife+species,decision_tree,"{'max_depth': None, 'min_samples_leaf': 20} leaves=3796",0.6133361731550726,0.39951164497734215,30.068074703216553
+conditions+wildlife+species,decision_tree,"{'max_depth': None, 'min_samples_leaf': 100} leaves=1035",0.531490559526337,0.4431939751835493,13.455262184143066
+conditions+wildlife+species,random_forest,"{'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.7122604569116375,0.475160122482384,99.36327648162842
+conditions+wildlife+species,random_forest,"{'min_samples_leaf': 3, 'max_features': 0.2}",0.8604161174559433,0.4740854292153663,246.1650927066803
+conditions+wildlife+species,random_forest,"{'min_samples_leaf': 10, 'max_features': 'sqrt'}",0.5813627985064468,0.4663779798303797,47.938610792160034
+conditions+wildlife+species,random_forest,"{'min_samples_leaf': 10, 'max_features': 0.2}",0.662030635290061,0.47601530272158643,169.1364860534668
+conditions+wildlife+species,xgboost,"{'max_depth': 4, 'min_child_weight': 1} trees=754",0.5749687932629779,0.48429709282161126,38.608328342437744
+conditions+wildlife+species,xgboost,"{'max_depth': 4, 'min_child_weight': 10} trees=1089",0.5813736639516565,0.4828886290385579,61.8955557346344
+conditions+wildlife+species,xgboost,"{'max_depth': 6, 'min_child_weight': 1} trees=692",0.619718800475391,0.4897403746018699,40.388609170913696
+conditions+wildlife+species,xgboost,"{'max_depth': 6, 'min_child_weight': 10} trees=466",0.5887355337359147,0.48269895571941474,28.287585735321045
+conditions+wildlife+species,xgboost,"{'max_depth': 8, 'min_child_weight': 1} trees=385",0.6461818499891855,0.48854212694939636,17.14888834953308
+conditions+wildlife+species,xgboost,"{'max_depth': 8, 'min_child_weight': 10} trees=412",0.6215991987199032,0.4843230305523331,25.524113416671753

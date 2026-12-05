@@ -1,0 +1,10 @@
+species gain  logistic_regression  gain=+0.0448 95% CI [+0.0356, +0.0532] resamples with gain<=0: 0.0000
+species gain  decision_tree        gain=+0.0276 95% CI [+0.0181, +0.0372] resamples with gain<=0: 0.0000
+species gain  random_forest        gain=+0.0322 95% CI [+0.0249, +0.0388] resamples with gain<=0: 0.0000
+species gain  xgboost              gain=+0.0348 95% CI [+0.0269, +0.0433] resamples with gain<=0: 0.0000
+wildlife gain logistic_regression  gain=+0.1707 95% CI [+0.1559, +0.1860] resamples with gain<=0: 0.0000
+wildlife gain decision_tree        gain=+0.1407 95% CI [+0.1252, +0.1565] resamples with gain<=0: 0.0000
+wildlife gain random_forest        gain=+0.1440 95% CI [+0.1298, +0.1582] resamples with gain<=0: 0.0000
+wildlife gain xgboost              gain=+0.1327 95% CI [+0.1196, +0.1454] resamples with gain<=0: 0.0000
+
+Saved results/tables/paired_bootstrap_gains.csv

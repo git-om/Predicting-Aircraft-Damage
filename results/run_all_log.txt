@@ -1,0 +1,8 @@
+Started with data/Public.xlsx and an empty model and results directory.
+Command: bash run_all.sh
+Reading data/Public.xlsx (this is slow, a few minutes)...
+Done reading in 377.8 sec
+Shape: (362278, 102)
+Saved to data/strikes.parquet
+all steps finished
+Pipeline exit code: 0

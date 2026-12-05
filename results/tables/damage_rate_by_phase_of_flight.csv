@@ -1,0 +1,13 @@
+PHASE_OF_FLIGHT,damage_rate,rows
+Approach,0.0891,86652
+Arrival,0.0541,980
+Climb,0.1594,28400
+Departure,0.0496,2681
+Descent,0.1436,3016
+En Route,0.3009,6292
+Landing Roll,0.0604,35759
+Local,0.0988,1002
+Parked,0.0354,113
+Take-off Run,0.0942,27905
+Taxi,0.0563,728
+missing,0.0662,40689

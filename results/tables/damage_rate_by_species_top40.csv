@@ -1,0 +1,41 @@
+SPECIES,damage_rate,rows
+Unknown bird - small,0.0276,52014
+Unknown bird - medium,0.1269,36566
+Unknown bird,0.0527,33906
+Gulls,0.1858,6312
+Mourning dove,0.0562,5927
+Barn swallow,0.0076,5535
+Unknown bird - large,0.3893,3817
+Horned lark,0.0138,3614
+European starling,0.0493,3450
+Killdeer,0.0283,3150
+Sparrows,0.0197,2937
+American kestrel,0.0232,2933
+Rock pigeon,0.1396,2393
+Red-tailed hawk,0.277,2155
+American robin,0.1002,1996
+Cliff swallow,0.0051,1956
+Canada goose,0.5504,1944
+Perching birds (y),0.029,1865
+Chimney swift,0.0137,1683
+Hawks,0.2374,1428
+Eastern meadowlark,0.0323,1426
+White-tailed deer,0.8638,1336
+Brazilian free-tailed bat,0.0098,1322
+Blackbirds,0.0707,1217
+Turkey vulture,0.5684,1140
+Western meadowlark,0.0368,1060
+Swallows,0.0113,1058
+Ring-billed gull,0.1469,1048
+Swainson's thrush,0.0439,1025
+Savannah sparrow,0.0128,934
+Yellow-rumped warbler,0.0055,915
+Ducks,0.3654,873
+Mallard,0.3661,833
+Tree swallow,0.0012,813
+Doves,0.075,800
+Herring gull,0.2264,795
+White-throated sparrow,0.0156,767
+American barn owl,0.0989,748
+Cedar waxwing,0.0346,694
+Eastern red bat,0.0088,684

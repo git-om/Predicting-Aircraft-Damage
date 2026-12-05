@@ -1,0 +1,27 @@
+Using XGBoost params: {'max_depth': 6, 'min_child_weight': 1}
+reference (main model)                                  val=0.4897 test PR-AUC=0.4204 ROC=0.8460 F1=0.450 trees=692
+A. + struck/ingested parts (leaky)                      val=0.5555 test PR-AUC=0.4930 ROC=0.8884 F1=0.483 trees=627
+B. only which fields are missing                        val=0.1661 test PR-AUC=0.1170 ROC=0.6309 F1=0.192 trees=103
+C. + YEAR as a feature                                  val=0.4896 test PR-AUC=0.4214 ROC=0.8456 F1=0.443 trees=587
+D. train on 2010-2020 only                              val=0.4898 test PR-AUC=0.4142 ROC=0.8426 F1=0.445 trees=564
+E. scale_pos_weight=8.0 (balanced)                      val=0.4855 test PR-AUC=0.4167 ROC=0.8425 F1=0.447 trees=687
+E2. LR class_weight=None: test PR-AUC=0.3926 F1=0.430 threshold=0.241 mean pred=0.071
+E2. LR class_weight=balanced: test PR-AUC=0.3894 F1=0.429 threshold=0.727 mean pred=0.271
+F. random split (all years mixed)                       val=0.5315 test PR-AUC=0.5356 ROC=0.8717 F1=0.519 trees=948
+G. refit on train+val (1990-2022)                       val=0.5836 test PR-AUC=0.4234 ROC=0.8483 F1=0.452 trees=692
+severe damage rate: train=0.0263 test=0.0037
+H. target = substantial/destroyed only                  val=0.1439 test PR-AUC=0.1236 ROC=0.9388 F1=0.224 trees=4
+
+EXTRA EXPERIMENTS
+                                   experiment  val_pr_auc  test_pr_auc  test_roc_auc  test_f1  test_precision  test_recall  test_base_rate  mean_pred_test  n_trees
+                       reference (main model)      0.4897       0.4204        0.8460   0.4505          0.4180       0.4884          0.0565          0.0710    692.0
+           A. + struck/ingested parts (leaky)      0.5555       0.4930        0.8884   0.4829          0.4069       0.5938          0.0565          0.0761    627.0
+             B. only which fields are missing      0.1661       0.1170        0.6309   0.1920          0.1309       0.3601          0.0565          0.0885    103.0
+                       C. + YEAR as a feature      0.4896       0.4214        0.8456   0.4431          0.3868       0.5186          0.0565          0.0643    587.0
+                   D. train on 2010-2020 only      0.4898       0.4142        0.8426   0.4454          0.4616       0.4304          0.0565          0.0670    564.0
+           E. scale_pos_weight=8.0 (balanced)      0.4855       0.4167        0.8425   0.4474          0.4206       0.4778          0.0565          0.2535    687.0
+    E2. logistic regression class_weight=None      0.4627       0.3926        0.8381   0.4302          0.4112       0.4509          0.0565          0.0715      NaN
+E2. logistic regression class_weight=balanced      0.4585       0.3894        0.8383   0.4288          0.4164       0.4420          0.0565          0.2709      NaN
+            F. random split (all years mixed)      0.5315       0.5356        0.8717   0.5188          0.5227       0.5150          0.0956          0.0971    948.0
+            G. refit on train+val (1990-2022)      0.5836       0.4234        0.8483   0.4522          0.4834       0.4247          0.0565          0.0698    692.0
+       H. target = substantial/destroyed only      0.1439       0.1236        0.9388   0.2243          0.1782       0.3026          0.0037          0.0242      4.0
